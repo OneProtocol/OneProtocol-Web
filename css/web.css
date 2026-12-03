@@ -509,3 +509,20 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
 }
 @media (max-width: 900px) { .plans { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; } }
 @media (max-width: 600px) { .plan { flex-basis: 82%; } }
+
+/* Portada: mensajes escritos a máquina. Las frases van apiladas e invisibles: el bloque mide
+   siempre lo que la más alta y nada de abajo se mueve al cambiar de mensaje */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.type { display: grid; }
+.type > * { grid-area: 1 / 1; min-width: 0; text-wrap: balance; }
+.type > i { visibility: hidden; font-style: normal; }
+.type > i::before { content: attr(data-t); }
+.type-off { visibility: hidden; }
+.hero-note { text-wrap: balance; }
+@media (max-width: 900px) {
+  .hero-copy { text-align: center; }
+  .hero-copy .lede { margin-inline: auto; text-wrap: pretty; }
+  .hero-ctas { justify-content: center; }
+  .hero-stats { max-width: none; margin-top: 34px; }
+}
+@media (max-width: 600px) { .hero-ctas { gap: 10px; } .hero-ctas .btn { padding: 0 14px; gap: 8px; font-size: 15px; white-space: nowrap; } }

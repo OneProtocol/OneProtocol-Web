@@ -39,6 +39,28 @@
     $$('.rv').forEach(el => ro.observe(el));
   } else $$('.rv').forEach(el => el.classList.add('is-in'));
 
+  /* Portada: el título escribe y borra varios mensajes. Las letras que faltan ya ocupan su
+     lugar (invisibles), así ninguna palabra salta de línea mientras se escribe. */
+  const type = $('#hero-type');
+  if (type && !reduced) {
+    const on = $('.type-on', type), off = $('.type-off', type), msgs = $$('i[data-t]', type).map(x => x.dataset.t);
+    let m = 0, c = msgs[0].length, del = true, seen = true, timer = null;
+    const paint = () => { on.textContent = msgs[m].slice(0, c); off.textContent = msgs[m].slice(c); };
+    const stop = () => { clearTimeout(timer); timer = null; };
+    const next = ms => { stop(); if (seen && !document.hidden) timer = setTimeout(tick, ms); };
+    const tick = () => {
+      c += del ? -1 : 1;
+      if (del && c <= 0) { del = false; m = (m + 1) % msgs.length; c = 0; paint(); return next(320); }
+      paint();
+      if (!del && c >= msgs[m].length) { del = true; return next(2300); }
+      next(del ? 26 : 52 + Math.random() * 34);
+    };
+    // Fuera de la vista o con la pestaña oculta se detiene, y sigue donde iba
+    if (io) new IntersectionObserver(es => { seen = es[0].isIntersecting; if (!seen) stop(); else if (!timer) next(1200); }).observe(type);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (!timer) next(1200); });
+    next(2000);
+  }
+
   /* Contadores */
   const count = el => {
     const to = Number(el.dataset.count), suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
