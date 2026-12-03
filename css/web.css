@@ -494,3 +494,18 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
   .news-tab b { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .news-phone .phone-screen video { transition: none; } }
+
+/* Planes en horizontal en teléfono y tableta: se deslizan de lado y encajan; se asoma la siguiente */
+.plans-dots { display: none; }
+@media (max-width: 1080px) {
+  .plans { display: flex; gap: 14px; margin: 48px -20px 0; padding: 16px 20px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .plans::-webkit-scrollbar { display: none; }
+  .plan { flex: 0 0 min(44%, 340px); scroll-snap-align: start; }
+  .plan:hover { transform: none; }
+  .plans-dots { display: flex; justify-content: center; gap: 7px; margin-top: 16px; }
+  .plans-dots i { width: 7px; height: 7px; border-radius: 4px; background: rgba(255,255,255,.2); transition: width .3s var(--ease), background .3s; }
+  .plans-dots i.on { width: 22px; background: var(--blue); }
+}
+@media (max-width: 900px) { .plans { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; } }
+@media (max-width: 600px) { .plan { flex-basis: 82%; } }

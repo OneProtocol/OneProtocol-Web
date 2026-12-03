@@ -220,4 +220,16 @@
       new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) show(cur); else vids.forEach(v => v.pause()); }, { threshold: .35 }).observe($('.news-stage', news));
     } else { load(); visible = true; show(0); }
   }
+  /* Planes en carrusel (teléfono y tableta): los puntos siguen la tarjeta visible */
+  const plans = $('.plans'), pdots = $$('.plans-dots i');
+  if (plans && pdots.length) {
+    const cards = $$('.plan', plans);
+    const mark = () => {
+      const x = plans.scrollLeft + plans.clientWidth * .3;
+      let n = 0;
+      cards.forEach((c, i) => { if (c.offsetLeft - plans.offsetLeft <= x) n = i; });
+      pdots.forEach((d, i) => d.classList.toggle('on', i === n));
+    };
+    plans.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+  }
 })();
