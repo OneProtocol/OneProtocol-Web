@@ -184,4 +184,40 @@
     }));
     calc();
   }
+  /* Lo nuevo: cada pestaña reproduce su clip real; al terminar pasa al siguiente.
+     Los videos se piden solo cuando la sección se acerca a la pantalla. */
+  const news = $('#nuevo');
+  if (news) {
+    const vids = $$('#news-screen video'), tabs = $$('.news-tab', news);
+    let cur = 0, visible = false, loaded = false;
+    const load = () => { if (loaded) return; loaded = true; vids.forEach(v => { if (v.dataset.src) { v.src = v.dataset.src; v.preload = 'auto'; } }); };
+    const play = () => {
+      const v = vids[cur]; if (!v) return;
+      vids.forEach((x, i) => { if (i !== cur) x.pause(); });
+      if (!visible || reduced) { v.pause(); return; }
+      try { v.currentTime = 0; } catch (e) {}
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+    };
+    const show = i => {
+      cur = (i + vids.length) % vids.length;
+      vids.forEach((v, k) => v.classList.toggle('is-on', k === cur));
+      tabs.forEach((t, k) => {
+        const on = k === cur;
+        t.setAttribute('aria-selected', String(on));
+        // La barra corre lo que dura el clip: se reinicia quitando y poniendo la clase
+        t.classList.remove('is-on');
+        if (on) { const d = vids[cur].duration; if (d && isFinite(d)) t.style.setProperty('--dur', d + 's'); void t.offsetWidth; t.classList.add('is-on'); }
+      });
+      play();
+    };
+    vids.forEach((v, i) => {
+      v.addEventListener('loadedmetadata', () => { if (i === cur) tabs[i].style.setProperty('--dur', v.duration + 's'); });
+      v.addEventListener('ended', () => { if (i === cur) show(cur + 1); });
+    });
+    tabs.forEach((t, i) => t.addEventListener('click', () => { load(); show(i); }));
+    if (io) {
+      new IntersectionObserver(es => { if (es[0].isIntersecting) load(); }, { rootMargin: '600px 0px' }).observe(news);
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) show(cur); else vids.forEach(v => v.pause()); }, { threshold: .35 }).observe($('.news-stage', news));
+    } else { load(); visible = true; show(0); }
+  }
 })();

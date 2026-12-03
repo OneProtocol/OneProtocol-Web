@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://oneprotocol.fit/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://oneprotocol.fit/assets/clips/op-entreno.webp</video:thumbnail_loc>
+      <video:title>Entrenamiento guiado en OneProtocol</video:title>
+      <video:description>La app del cliente propone el peso del día según su última sesión, tacha cada serie con un trazo de pluma, celebra el récord y arranca el descanso sola.</video:description>
+      <video:content_loc>https://oneprotocol.fit/assets/clips/op-entreno.mp4</video:content_loc>
+      <video:duration>14</video:duration>
+      <video:publication_date>2026-12-03T10:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://oneprotocol.fit/assets/clips/op-nutri.webp</video:thumbnail_loc>
+      <video:title>«¿No tienes esto?»: cambiar un alimento por hoy</video:title>
+      <video:description>Tu cliente cambia un alimento de su dieta por su equivalente solo por hoy, con la cantidad ya calculada y los macros a la vista.</video:description>
+      <video:content_loc>https://oneprotocol.fit/assets/clips/op-nutri.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-03T10:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://oneprotocol.fit/assets/clips/op-inicio.webp</video:thumbnail_loc>
+      <video:title>El día del cliente al abrir la app</video:title>
+      <video:description>Al entrar, tu cliente ve su día: entrenamiento que toca, comidas, membresía y fotos de partida.</video:description>
+      <video:content_loc>https://oneprotocol.fit/assets/clips/op-inicio.mp4</video:content_loc>
+      <video:duration>7</video:duration>
+      <video:publication_date>2026-12-03T10:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://oneprotocol.fit/assets/clips/op-coach-vivo.webp</video:thumbnail_loc>
+      <video:title>Entrenando ahora: clientes en vivo</video:title>
+      <video:description>El panel del coach muestra en vivo qué clientes están entrenando, qué día hacen, cuántas series llevan y el ejercicio en curso.</video:description>
+      <video:content_loc>https://oneprotocol.fit/assets/clips/op-coach-vivo.mp4</video:content_loc>
+      <video:duration>7</video:duration>
+      <video:publication_date>2026-12-03T10:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://oneprotocol.fit/assets/clips/op-coach-builder.webp</video:thumbnail_loc>
+      <video:title>Volumen por músculo: MV, MEV, MAV y MRV</video:title>
+      <video:description>El Routine Builder compara las series semanales de cada músculo con sus referencias MV, MEV, MAV y MRV y revisa el equilibrio del plan.</video:description>
+      <video:content_loc>https://oneprotocol.fit/assets/clips/op-coach-builder.mp4</video:content_loc>
+      <video:duration>9</video:duration>
+      <video:publication_date>2026-12-03T10:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://oneprotocol.fit/register</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+</urlset>
