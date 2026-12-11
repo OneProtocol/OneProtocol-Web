@@ -4,7 +4,6 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const io = 'IntersectionObserver' in window;
-  const fmt = n => Math.round(n).toLocaleString('es-EC');
 
   /* Navegación: fondo al bajar, menú en el teléfono, barra de progreso */
   const nav = $('#nav'), bar = $('#progress'), menu = $('#nav-menu');
@@ -61,21 +60,9 @@
     next(2000);
   }
 
-  /* Contadores */
-  const count = el => {
-    const to = Number(el.dataset.count), suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
-    const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(to * e) + suf; if (p < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  };
-  const counters = $$('[data-count]');
-  if (io && !reduced) {
-    const co = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { count(e.target); co.unobserve(e.target); } }), { threshold: .6 });
-    counters.forEach(el => { el.textContent = '0' + (el.dataset.suffix || ''); co.observe(el); });
-  }
-
   /* Historia del cliente: el teléfono cambia de pantalla con cada paso */
   const steps = $$('.story-step'), shots = $$('#story-screen img'), tag = $('#story-tag');
-  const TAGS = { 1: '01 · Su semana', 2: '02 · Cuerpo 3D', 3: '03 · Arranque con tu marca', 4: '04 · Reproductor' };
+  const TAGS = { 1: 'Su semana', 2: 'Cuerpo 3D', 3: 'Arranque con tu marca', 4: 'Reproductor' };
   const showStep = n => {
     steps.forEach(s => s.classList.toggle('is-on', s.dataset.step === n));
     shots.forEach(i => i.classList.toggle('is-on', i.dataset.shot === n));
@@ -86,27 +73,17 @@
     steps.forEach(s => so.observe(s));
   }
 
-  /* Tu marca: tres coaches de demostración tiñen la app y su tarjeta */
-  const BRANDS = {
-    atlas: { name: 'Atlas Coaching', tag: 'Fuerza con método', ini: 'AC', card: 'assets/shots/card-atlas.webp?v=20261113h' },
-    nova: { name: 'Nova Performance', tag: 'Rendimiento sin atajos', ini: 'NP', card: 'assets/shots/card-nova.webp?v=20261113h' },
-    kora: { name: 'Kora Fit', tag: 'Tu mejor versión', ini: 'KF', card: 'assets/shots/card-kora.webp?v=20261113h' }
-  };
+  /* Tu marca: un solo coach de demostración (Atlas) que cambia de color */
   const brand = $('#marca');
   if (brand) {
-    const order = Object.keys(BRANDS); let cur = 'atlas', timer = null, visible = false, touched = false;
-    const logo = $('#bm-logo'), card = $('#bm-card');
-    order.forEach(k => { const im = new Image(); im.src = BRANDS[k].card; });
+    const btns = $$('.brand-pick button', brand), order = btns.map(b => b.dataset.b);
+    let cur = brand.dataset.brand, timer = null, visible = false, touched = false;
     const set = k => {
-      if (k === cur) return; cur = k; const b = BRANDS[k];
-      brand.dataset.brand = k;
-      $$('.brand-pick button', brand).forEach(x => x.classList.toggle('is-on', x.dataset.b === k));
-      $('#bm-name').textContent = b.name; $('#bm-tag').textContent = b.tag; $('#bm-coach').textContent = 'Mensaje de ' + b.name.split(' ')[0];
-      logo.textContent = b.ini; logo.classList.add('pop'); setTimeout(() => logo.classList.remove('pop'), 450);
-      card.classList.add('is-fading'); setTimeout(() => { card.src = b.card; card.classList.remove('is-fading'); }, reduced ? 0 : 300);
+      if (k === cur) return; cur = k; brand.dataset.brand = k;
+      btns.forEach(x => { const on = x.dataset.b === k; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
     };
     const auto = () => { clearInterval(timer); if (!visible || touched || reduced) return; timer = setInterval(() => set(order[(order.indexOf(cur) + 1) % order.length]), 3600); };
-    $$('.brand-pick button', brand).forEach(x => x.addEventListener('click', () => { touched = true; clearInterval(timer); set(x.dataset.b); }));
+    btns.forEach(x => x.addEventListener('click', () => { touched = true; clearInterval(timer); set(x.dataset.b); }));
     if (io) new IntersectionObserver(es => { visible = es[0].isIntersecting; auto(); }, { threshold: .4 }).observe(brand);
   }
 
@@ -186,11 +163,6 @@
     }, { threshold: .45 }).observe(el);
   };
   scene($('#rb'), 9000); scene($('#db'), 0); scene($('#dash'), 0);
-
-  /* Brillo que sigue al puntero en las tarjetas de los builders */
-  $$('.build-card').forEach(c => c.addEventListener('pointermove', e => {
-    const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }));
 
   /* Calculadora de referidos: 25% del primer pago */
   const n = $('#calc-n'), nOut = $('#calc-n-out'), total = $('#calc-total'), planBtns = $$('.calc-plans button');
