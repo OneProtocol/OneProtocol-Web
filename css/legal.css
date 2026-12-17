@@ -1,0 +1,39 @@
+/* Páginas legales de OneProtocol (privacidad y términos) */
+:root{--bg:#06070a;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.08);--txt:#f3f5f8;--txt2:rgba(236,241,248,.72);--txt3:rgba(236,241,248,.45);--blue:#3d8bff;--sky:#8cc4ff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--sky);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:6px}
+.lg-nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(20px,calc((100% - 760px)/2));background:rgba(6,7,10,.82);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid var(--line)}
+.lg-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt);font-weight:800;font-size:18px;letter-spacing:-.02em}
+.lg-logo span{color:var(--blue)}.lg-logo b{color:#fff;font-weight:300}
+.lg-logo img{width:30px;height:30px}
+.lg-switch{display:flex;gap:6px;font-size:14px;font-weight:600}
+.lg-switch a{color:var(--txt2);text-decoration:none;padding:7px 12px;border-radius:999px;border:1px solid transparent}
+.lg-switch a[aria-current="page"]{color:#fff;background:rgba(61,139,255,.16);border-color:rgba(61,139,255,.38)}
+main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+.lg-eyebrow{margin:0 0 10px;color:var(--sky);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1{margin:0 0 12px;font-family:'Barlow Condensed','Inter',sans-serif;font-weight:800;font-size:clamp(40px,8vw,58px);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+.lg-date{margin:0 0 28px;color:var(--txt3);font-size:14px}
+.lg-summary{margin:0 0 36px;padding:20px 22px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.lg-summary h2{margin:0 0 10px;font-size:17px}
+.lg-summary ul{margin:0;padding-left:20px;color:var(--txt2)}
+.lg-summary li+li{margin-top:6px}
+.lg-toc{margin:0 0 40px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 18px;font-size:14px}
+.lg-toc a{color:var(--txt2);text-decoration:none}.lg-toc a:hover{color:#fff}
+section{padding-top:8px;margin-bottom:30px;scroll-margin-top:80px}
+h2{margin:0 0 10px;font-size:21px;line-height:1.3;letter-spacing:-.01em}
+h3{margin:18px 0 6px;font-size:16px}
+p,li{color:var(--txt2)}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:22px}
+li+li{margin-top:5px}
+strong{color:var(--txt);font-weight:650}
+table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--txt);font-weight:650}
+td{color:var(--txt2)}
+.lg-foot{max-width:760px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:13px;color:var(--txt3)}
+.lg-foot a{color:var(--txt2)}
+@media (max-width:560px){.lg-switch a{padding:6px 9px;font-size:13px}.lg-logo{font-size:16px}.lg-logo img{width:26px;height:26px}table{font-size:13.5px}th,td{padding:8px 6px}}
