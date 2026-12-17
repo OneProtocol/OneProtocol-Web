@@ -88,21 +88,20 @@
 
   /* Tu marca: tres coaches de demostración tiñen la app y su tarjeta */
   const BRANDS = {
-    atlas: { name: 'Atlas Coaching', tag: 'Fuerza con método', ini: 'AC', card: 'assets/shots/card-atlas.webp?v=20261113h' },
-    nova: { name: 'Nova Performance', tag: 'Rendimiento sin atajos', ini: 'NP', card: 'assets/shots/card-nova.webp?v=20261113h' },
-    kora: { name: 'Kora Fit', tag: 'Tu mejor versión', ini: 'KF', card: 'assets/shots/card-kora.webp?v=20261113h' }
+    atlas: { card: 'assets/shots/card-atlas.webp?v=20261206a' },
+    nova: { card: 'assets/shots/card-nova.webp?v=20261206a' },
+    kora: { card: 'assets/shots/card-kora.webp?v=20261206a' }
   };
   const brand = $('#marca');
   if (brand) {
     const order = Object.keys(BRANDS); let cur = 'atlas', timer = null, visible = false, touched = false;
-    const logo = $('#bm-logo'), card = $('#bm-card');
+    const screens = $$('#brand-screen img'), card = $('#bm-card');
     order.forEach(k => { const im = new Image(); im.src = BRANDS[k].card; });
     const set = k => {
       if (k === cur) return; cur = k; const b = BRANDS[k];
       brand.dataset.brand = k;
       $$('.brand-pick button', brand).forEach(x => x.classList.toggle('is-on', x.dataset.b === k));
-      $('#bm-name').textContent = b.name; $('#bm-tag').textContent = b.tag; $('#bm-coach').textContent = 'Mensaje de ' + b.name.split(' ')[0];
-      logo.textContent = b.ini; logo.classList.add('pop'); setTimeout(() => logo.classList.remove('pop'), 450);
+      screens.forEach(i => i.classList.toggle('is-on', i.dataset.b === k));
       card.classList.add('is-fading'); setTimeout(() => { card.src = b.card; card.classList.remove('is-fading'); }, reduced ? 0 : 300);
     };
     const auto = () => { clearInterval(timer); if (!visible || touched || reduced) return; timer = setInterval(() => set(order[(order.indexOf(cur) + 1) % order.length]), 3600); };
@@ -185,7 +184,7 @@
       else clearInterval(timer);
     }, { threshold: .45 }).observe(el);
   };
-  scene($('#rb'), 9000); scene($('#db'), 0); scene($('#dash'), 0);
+  scene($('#rb'), 9000); scene($('#db'), 0);
 
   /* Brillo que sigue al puntero en las tarjetas de los builders */
   $$('.build-card').forEach(c => c.addEventListener('pointermove', e => {
