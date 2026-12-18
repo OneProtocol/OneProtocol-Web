@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/register-coach.css?v=20261217b" />
+  <link rel="stylesheet" href="css/register-coach.css?v=20261217c" />
 </head>
 <body class="reg-body">
 
@@ -61,6 +61,7 @@
         </div>
 
         <div class="reg-google" id="reg-google">
+          <div class="reg-gis" id="reg-gis" hidden></div>
           <button type="button" class="btn-google" id="btn-google">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
             <span id="btn-google-text">Registrarme con Google</span>
@@ -262,6 +263,78 @@
         if (fe) { fe.textContent = 'No se pudo abrir Google. Intenta de nuevo.'; fe.style.display = 'block'; }
       }
     });
+
+    // ── Botón propio de Google (Google Identity Services) ──
+    // Con signInWithOAuth Google mostraba «Accede a mbaaipanqgruvastlfat.supabase.co».
+    // Con su botón la credencial vuelve a esta página y Google muestra nuestro
+    // dominio. Se canjea aquí con signInWithIdToken (cliente sin guardar sesión)
+    // y la sesión viaja a la app en el fragmento, igual que la vuelta de Supabase,
+    // junto con marca y referido. Si el script de Google no carga, queda el
+    // botón de antes.
+    const GOOGLE_CLIENT_ID = '370092082470-3i1ld7pmeiq42bcmi6tgkao7bhcvrqt9.apps.googleusercontent.com';
+    const gisDb = supabase.createClient(SUPA_URL, SUPA_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+    async function sha256Hex(txt) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    function showGoogleError(msg) {
+      const fe = document.getElementById('form-error');
+      if (fe) { fe.textContent = msg; fe.style.display = 'block'; }
+    }
+    async function onGoogleCredential(resp, rawNonce) {
+      const host = document.getElementById('reg-gis');
+      host.style.opacity = '.5'; host.style.pointerEvents = 'none';
+      try {
+        const { data, error } = await gisDb.auth.signInWithIdToken({ provider: 'google', token: resp.credential, nonce: rawNonce });
+        if (error || !data || !data.session) throw error || new Error('sin sesión');
+        const sess = data.session;
+        const ref   = normalizeSlug(document.getElementById('referral').value || '', true);
+        const brand = (document.getElementById('brand').value || '').trim().slice(0, 80);
+        const back  = new URL('https://app.oneprotocol.fit/');
+        back.searchParams.set('oauth', 'google');
+        if (ref)   back.searchParams.set('ref', ref);
+        if (brand) back.searchParams.set('clinic', brand);
+        const h = new URLSearchParams({
+          access_token: sess.access_token, refresh_token: sess.refresh_token,
+          expires_in: String(sess.expires_in || 3600), expires_at: String(sess.expires_at || ''),
+          token_type: sess.token_type || 'bearer', type: 'signup'
+        });
+        location.replace(back.toString() + '#' + h.toString());
+      } catch (e) {
+        console.warn('[OP] Google:', e && e.message || e);
+        host.style.opacity = ''; host.style.pointerEvents = '';
+        showGoogleError('No se pudo entrar con Google. Intenta de nuevo.');
+      }
+    }
+    (function renderGoogleButton() {
+      if (!window.crypto || !crypto.subtle) return;
+      const sc = document.createElement('script');
+      sc.src = 'https://accounts.google.com/gsi/client';
+      sc.async = true;
+      sc.onload = async () => {
+        if (!(window.google && google.accounts && google.accounts.id)) return;
+        try {
+          const rawNonce = Array.from(crypto.getRandomValues(new Uint8Array(24))).map(b => b.toString(16).padStart(2, '0')).join('');
+          google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            nonce: await sha256Hex(rawNonce),
+            auto_select: false,
+            itp_support: true,
+            ux_mode: 'popup',
+            callback: r => onGoogleCredential(r, rawNonce)
+          });
+          const host = document.getElementById('reg-gis');
+          const width = Math.min(400, Math.max(200, Math.round(document.getElementById('reg-google').getBoundingClientRect().width)));
+          google.accounts.id.renderButton(host, {
+            type: 'standard', theme: 'outline', size: 'large', shape: 'pill',
+            text: 'signup_with', logo_alignment: 'center', locale: 'es', width
+          });
+          host.hidden = false;
+          document.getElementById('btn-google').hidden = true;
+        } catch (e) { console.warn('[OP] Botón de Google:', e && e.message || e); }
+      };
+      document.head.appendChild(sc);
+    })();
 
     // ── Specialty selector ──
     let selectedSpecialty = 'fitness';
