@@ -99,6 +99,7 @@ button { font: inherit; color: inherit; }
 .btn-google svg { width: 20px; height: 20px; flex-shrink: 0; }
 .btn-google:hover:not(:disabled) { transform: translateY(-1px); }
 .btn-google:disabled { opacity: .7; cursor: default; }
+.reg-google-note { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(61,139,255,.1); border: 1px solid rgba(61,139,255,.25); text-align: center; font-size: 13px; line-height: 1.45; color: var(--blue2); }
 .reg-or { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
 .reg-or::before, .reg-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .reg-or span { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--txt3); }
