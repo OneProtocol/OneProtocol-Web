@@ -460,8 +460,11 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
 /* Planes en horizontal en teléfono y tableta: se deslizan de lado y encajan; se asoma la siguiente */
 .plans-dots { display: none; }
 @media (max-width: 1080px) {
-  .plans { display: flex; gap: 14px; margin: 48px -20px 0; padding: 16px 20px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
-    -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; }
+  /* overflow-y: hidden: con solo overflow-x el carril también se desplazaba en vertical (la etiqueta
+     «Más popular» y la entrada de las tarjetas sobresalen) y en el iPhone las tarjetas se corrían hacia arriba */
+  .plans { display: flex; gap: 14px; margin: 48px -20px 0; padding: 16px 20px 6px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+  .plans .plan.rv { transform: none; } /* dentro del carril solo aparecen con opacidad: el desplazamiento vertical las sacaba del carril */
   .plans::-webkit-scrollbar { display: none; }
   .plan { flex: 0 0 min(44%, 340px); scroll-snap-align: start; }
   .plan:hover { transform: none; }
