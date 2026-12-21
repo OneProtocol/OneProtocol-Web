@@ -75,11 +75,16 @@
 
   /* Historia del cliente: el teléfono cambia de pantalla con cada paso */
   const steps = $$('.story-step'), shots = $$('#story-screen img'), tag = $('#story-tag');
-  const TAGS = { 1: '01 · Su semana', 2: '02 · Cuerpo 3D', 3: '03 · Arranque con tu marca', 4: '04 · Reproductor' };
+  const TAGS = { 1: 'Su semana', 2: 'Cuerpo 3D', 3: 'Arranque con tu marca', 4: 'Reproductor' };
   const showStep = n => {
     steps.forEach(s => s.classList.toggle('is-on', s.dataset.step === n));
     shots.forEach(i => i.classList.toggle('is-on', i.dataset.shot === n));
-    if (tag) tag.textContent = TAGS[n];
+    if (!tag || tag.dataset.step === n) return;
+    tag.dataset.step = n;
+    const num = tag.querySelector('.st-n'), lab = tag.querySelector('.st-l');
+    if (num) num.textContent = String(n).padStart(2, '0');
+    if (lab) { lab.textContent = TAGS[n]; lab.classList.remove('st-in'); void lab.offsetWidth; lab.classList.add('st-in'); }
+    tag.querySelectorAll('.st-dots i').forEach((d, i) => d.classList.toggle('on', String(i + 1) === n));
   };
   if (io && steps.length) {
     const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) showStep(e.target.dataset.step); }), { rootMargin: matchMedia('(max-width: 600px)').matches ? '-62% 0px -30% 0px' : '-45% 0px -45% 0px' });
