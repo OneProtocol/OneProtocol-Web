@@ -89,17 +89,24 @@ button { font: inherit; color: inherit; }
 
 /* ── Google ── */
 .reg-google { margin-bottom: 18px; }
-.reg-gis { display: flex; justify-content: center; min-height: 44px; color-scheme: light; }
-.reg-gis[hidden], .btn-google[hidden] { display: none; }
+/* Hueco fijo del botón de Google (44 px, lo que mide su ventana): el botón propio tiene su misma
+   forma (píldora blanca de 40 px, borde gris, texto de Google) y el de Google aparece encima
+   solo cuando ya está pintado, así nada salta ni se repinta a la vista. */
+.reg-gslot { position: relative; height: 44px; }
+.reg-gis { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; color-scheme: light; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+.reg-gis.is-ready { opacity: 1; pointer-events: auto; }
 .btn-google {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  width: 100%; min-height: 52px; padding: 13px 20px;
-  background: #fff; color: #1f1f1f; border: 1px solid #fff; border-radius: 16px;
-  font-size: 15.5px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  transition: transform .15s var(--ease), opacity .2s;
+  position: absolute; top: 2px; left: 0; right: 0; margin: 0 auto;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; max-width: 400px; height: 40px; padding: 0 12px;
+  background: #fff; color: #1f1f1f; border: 1px solid #dadce0; border-radius: 999px;
+  font: 500 14px/1 'Google Sans', Roboto, Arial, sans-serif; letter-spacing: .25px;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: opacity .18s ease;
 }
-.btn-google svg { width: 20px; height: 20px; flex-shrink: 0; }
-.btn-google:hover:not(:disabled) { transform: translateY(-1px); }
+.btn-google.is-covered { opacity: 0; pointer-events: none; transition-delay: .18s; }
+.btn-google svg { width: 18px; height: 18px; flex-shrink: 0; }
+.btn-google:hover:not(:disabled) { background: #f8faff; }
 .btn-google:disabled { opacity: .7; cursor: default; }
 .reg-google-note { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(61,139,255,.1); border: 1px solid rgba(61,139,255,.25); text-align: center; font-size: 13px; line-height: 1.45; color: var(--blue2); }
 .reg-or { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
