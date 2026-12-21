@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://accounts.google.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/register-coach.css?v=20261221a" />
+  <link rel="stylesheet" href="css/register-coach.css?v=20261221b" />
 </head>
 <body class="reg-body">
 
@@ -266,6 +266,7 @@
         back.searchParams.set('oauth', 'google');
         if (ref)   back.searchParams.set('ref', ref);
         if (brand) back.searchParams.set('clinic', brand);
+        if (PLAN_ELEGIDO) back.searchParams.set('pagar', PLAN_ELEGIDO);
         const h = new URLSearchParams({
           access_token: sess.access_token, refresh_token: sess.refresh_token,
           expires_in: String(sess.expires_in || 3600), expires_at: String(sess.expires_at || ''),
@@ -413,6 +414,29 @@
       ['name','email','password','referral'].forEach(id => setError(id, ''));
     }
 
+    // ── Plan elegido en la web (?plan=starter|pro|elite) ──
+    // La cuenta se crea igual que siempre; al entrar a la app se abre el pago
+    // con tarjeta (Whop) de ese plan, porque pagar exige una sesión de coach.
+    const PLANES_PAGO = { starter: { n: 'Starter', p: 20 }, pro: { n: 'Pro', p: 30 }, elite: { n: 'Elite', p: 50 } };
+    const PLAN_ELEGIDO = (() => { const k = (new URLSearchParams(location.search).get('plan') || '').toLowerCase(); return PLANES_PAGO[k] ? k : ''; })();
+    function appUrlConPago() { return 'https://app.oneprotocol.fit/' + (PLAN_ELEGIDO ? '?pagar=' + PLAN_ELEGIDO : ''); }
+    (function () {
+      if (!PLAN_ELEGIDO) return;
+      const pl = PLANES_PAGO[PLAN_ELEGIDO];
+      document.title = 'Plan ' + pl.n + ' · OneProtocol';
+      document.querySelector('.reg-title').textContent = 'Empieza con ' + pl.n;
+      const pills = document.querySelector('.reg-pills');
+      const ic = pills.querySelector('svg').outerHTML;
+      pills.innerHTML = ['$' + pl.p + '/mes con tarjeta', 'Cancelas cuando quieras', 'Listo en 1 minuto'].map(t => '<li>' + ic + t + '</li>').join('');
+      const chip = document.createElement('p');
+      chip.className = 'reg-plan-chip';
+      chip.innerHTML = 'Creas tu cuenta y, al entrar, pagas el plan <b>' + pl.n + '</b>. <a href="/register' + (new URLSearchParams(location.search).get('ref') ? '?ref=' + encodeURIComponent(new URLSearchParams(location.search).get('ref')) : '') + '">Prefiero la prueba gratis</a>';
+      pills.after(chip);
+      document.getElementById('btn-text').textContent = 'Crear cuenta y continuar al pago';
+      const sub = document.querySelector('.success-sub');
+      if (sub) sub.insertAdjacentHTML('afterend', '<p class="success-plan-note">Al confirmar tu correo entrarás a la app y se abrirá el pago del plan <b>' + pl.n + '</b>.</p>');
+    })();
+
     // ── Pre-llenar referido desde URL (?ref=slug) ──
     (function() {
       const ref = new URLSearchParams(window.location.search).get('ref');
@@ -523,9 +547,10 @@
             name,
             specialty:   selectedSpecialty,
             clinic_name: brand    || null,
-            referred_by: referral || null
+            referred_by: referral || null,
+            plan_intent: PLAN_ELEGIDO || null
           },
-          emailRedirectTo: 'https://app.oneprotocol.fit'
+          emailRedirectTo: appUrlConPago()
         }
       });
 

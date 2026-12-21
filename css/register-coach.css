@@ -457,3 +457,10 @@ button { font: inherit; color: inherit; }
     min-height: 100vh;
   }
 }
+
+/* Plan elegido en la web: aviso de que el pago se abre al entrar */
+.reg-plan-chip { max-width: 380px; margin: 14px auto 0; padding: 10px 14px; border-radius: 12px; background: rgba(61,139,255,.1); border: 1px solid rgba(61,139,255,.28); text-align: center; font-size: 13px; line-height: 1.5; color: var(--txt2); }
+.reg-plan-chip b { color: var(--txt); }
+.reg-plan-chip a { display: block; margin-top: 4px; color: var(--blue2); font-weight: 700; text-decoration: none; }
+.success-plan-note { max-width: 320px; margin: 10px auto 0; text-align: center; font-size: .88rem; line-height: 1.5; color: var(--blue2); }
+.success-plan-note b { color: var(--txt); }
