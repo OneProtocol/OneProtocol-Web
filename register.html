@@ -427,10 +427,12 @@
       ['name','email','password','referral'].forEach(id => setError(id, ''));
     }
 
-    // ── Plan elegido en la web (?plan=starter|pro|elite) ──
+    // ── Plan elegido en la web (?plan=starter|pro|elite|studio) ──
     // La cuenta se crea igual que siempre; al entrar a la app se abre el pago
     // con tarjeta (Whop) de ese plan, porque pagar exige una sesión de coach.
-    const PLANES_PAGO = { starter: { n: 'Starter', p: 20 }, pro: { n: 'Pro', p: 30 }, elite: { n: 'Elite', p: 50 } };
+    const PLANES_PAGO = { starter: { n: 'Starter', p: 20 }, pro: { n: 'Pro', p: 30 }, elite: { n: 'Elite', p: 50 },
+      // Studio todavía no se cobra con tarjeta: al entrar a la app se abre la transferencia
+      studio: { n: 'Studio', p: 89, t: 1 } };
     const PLAN_ELEGIDO = (() => { const k = (new URLSearchParams(location.search).get('plan') || '').toLowerCase(); return PLANES_PAGO[k] ? k : ''; })();
     function appUrlConPago() { return 'https://app.oneprotocol.fit/' + (PLAN_ELEGIDO ? '?pagar=' + PLAN_ELEGIDO : ''); }
     (function () {
@@ -440,7 +442,7 @@
       document.querySelector('.reg-title').textContent = 'Empieza con ' + pl.n;
       const pills = document.querySelector('.reg-pills');
       const ic = pills.querySelector('svg').outerHTML;
-      pills.innerHTML = ['$' + pl.p + '/mes con tarjeta', 'Cancelas cuando quieras', 'Listo en 1 minuto'].map(t => '<li>' + ic + t + '</li>').join('');
+      pills.innerHTML = ['$' + pl.p + (pl.t ? '/mes por transferencia' : '/mes con tarjeta'), 'Cancelas cuando quieras', 'Listo en 1 minuto'].map(t => '<li>' + ic + t + '</li>').join('');
       const chip = document.createElement('p');
       chip.className = 'reg-plan-chip';
       chip.innerHTML = 'Creas tu cuenta y, al entrar, pagas el plan <b>' + pl.n + '</b>. <a href="/register' + (new URLSearchParams(location.search).get('ref') ? '?ref=' + encodeURIComponent(new URLSearchParams(location.search).get('ref')) : '') + '">Prefiero la prueba gratis</a>';

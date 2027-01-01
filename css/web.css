@@ -49,6 +49,8 @@ button { font: inherit; color: inherit; }
 .btn-sm { min-height: 42px; padding: 0 18px; font-size: 14px; }
 .btn-blue { background: linear-gradient(180deg, #4b95ff, var(--blue2)); color: #fff; box-shadow: 0 10px 30px rgba(31,111,229,.45), inset 0 1px 0 rgba(255,255,255,.25); }
 .btn-blue::after, .btn-gold::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%) -150% 0 / 250% 100% no-repeat; animation: sheen 4.5s ease-in-out infinite; }
+/* Plata: el plan Studio */
+.btn-plata { background: linear-gradient(180deg, #fff, #dfe6f0 52%, #aab7ca); color: #0b1220; box-shadow: 0 10px 30px rgba(170,190,220,.22); }
 .btn-ghost { background: rgba(255,255,255,.05); border-color: var(--line2); color: #fff; }
 .btn-ghost:hover { background: rgba(255,255,255,.09); }
 .btn-gold { background: linear-gradient(180deg, #f4bd5c, #c9862a); color: #1a1205; box-shadow: 0 10px 30px rgba(229,162,60,.35); }
@@ -281,6 +283,16 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
 .plan .btn { width: 100%; }
 .plan-hot { background: linear-gradient(180deg, rgba(61,139,255,.14), rgba(61,139,255,.03)); border-color: rgba(61,139,255,.45); box-shadow: 0 30px 80px rgba(31,111,229,.18); }
 .plan-elite { border-color: rgba(229,162,60,.35); } .plan-elite li::before { color: var(--gold); }
+.plan-studio { overflow: hidden; background: #080c15; border-color: rgba(214,226,244,.34); } .plan-studio li::before { color: #dfe7f3; }
+.studio-foto { position: absolute; inset: 0; } .studio-foto img { width: 100%; height: 100%; object-fit: cover; }
+.plan-studio > :not(.studio-foto) { position: relative; }
+@media (min-width: 1081px) { /* Ancha, debajo de las otras cuatro */
+  .plan-studio { grid-column: 1 / -1; display: grid; grid-template-columns: 250px 330px; gap: 0 36px; align-items: center; padding: 36px; min-height: 330px; }
+  .studio-foto { left: 42%; } .studio-foto::after { content: ''; position: absolute; inset: -2px; background: linear-gradient(90deg, #080c15 3%, rgba(8,12,21,.72) 30%, transparent 62%); }
+  .studio-foto img { object-position: 50% 42%; }
+  .plan-studio .price b { font-size: 76px; } .plan-studio .plan-sub { margin-bottom: 20px; font-size: 16px; }
+  .plan-studio ul { grid-column: 2; grid-row: 1 / span 2; margin: 0; align-content: center; } .plan-studio .btn { grid-column: 1; align-self: start; } .studio-t { align-self: end; }
+}
 .plan-badge { position: absolute; top: -12px; left: 22px; padding: 5px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 800; color: #fff; background: linear-gradient(180deg, #4b95ff, var(--blue2)); }
 .plans-note { margin: 26px 0 0; text-align: center; color: var(--txt3); font-size: 14px; }
 
@@ -294,8 +306,8 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
 .calc-t { margin: 0 0 18px; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--txt3); }
 .calc label { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; } .calc output { font-family: var(--cond); font-size: 26px; color: var(--sky); line-height: 1; }
 .calc input[type=range] { width: 100%; margin: 14px 0 18px; accent-color: var(--blue); }
-.calc-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.calc-plans button { padding: 10px; border-radius: 12px; border: 1px solid var(--line2); background: rgba(255,255,255,.03); font-weight: 700; font-size: 14px; cursor: pointer; transition: background .25s, border-color .25s; }
+.calc-plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.calc-plans button { padding: 10px 4px; min-height: 44px; border-radius: 12px; border: 1px solid var(--line2); background: rgba(255,255,255,.03); font-weight: 700; font-size: 14px; cursor: pointer; transition: background .25s, border-color .25s; }
 .calc-plans button.on { background: rgba(61,139,255,.16); border-color: rgba(61,139,255,.55); }
 .calc-total { margin: 22px 0 0; display: flex; align-items: baseline; justify-content: space-between; } .calc-total small { color: var(--txt3); }
 .calc-total b { font-family: var(--cond); font-size: 64px; line-height: 1; background: linear-gradient(180deg, #fff, #8cc4ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
@@ -474,6 +486,11 @@ h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
 }
 @media (max-width: 900px) { .plans { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; } }
 @media (max-width: 600px) { .plan { flex-basis: 82%; } }
+/* En el carril la foto va arriba y el plan debajo */
+@media (max-width: 1080px) {
+  .plan-studio { padding-top: 168px; }
+  .studio-foto { bottom: auto; height: 190px; } .studio-foto img { object-position: 50% 46%; } .studio-foto::after { content: ''; position: absolute; inset: -2px; background: linear-gradient(180deg, transparent 45%, #080c15 96%); }
+}
 
 /* Portada: mensajes escritos a máquina. Las frases van apiladas e invisibles: el bloque mide
    siempre lo que la más alta y nada de abajo se mueve al cambiar de mensaje */
